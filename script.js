@@ -6,6 +6,7 @@ const BASE = 185;
 
 const num = document.getElementById('num');
 const btn = document.getElementById('btn');
+const btnRestar = document.getElementById('btn-restar');
 const err = document.getElementById('err');
 
 async function obtenerValor(key){
@@ -35,6 +36,18 @@ async function sumar(){
     mostrar(BASE + sumas - restas);
   }catch(e){ fallo(e); }
   btn.disabled = false;
+}
+
+async function restar(){
+  btnRestar.disabled = true; err.textContent = '';
+  try{
+    const r = await fetch(`${API}/hit/${NAMESPACE}/${KEY_RESTAS}`);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const restas = (await r.json()).value;
+    const sumas = await obtenerValor(KEY_SUMAS);
+    mostrar(BASE + sumas - restas);
+  }catch(e){ fallo(e); }
+  btnRestar.disabled = false;
 }
 
 function mostrar(v){
